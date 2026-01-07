@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Task 18 - Input Validation</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #fff;
+    width: 90%;
+    max-width: 550px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+}
+
+h1 {
+    text-align: center;
+    color: #4a3f7a;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+button {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: #5a4fcf;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #473db6;
+}
+
+.output {
+    margin-top: 25px;
+    background: #f6f7fb;
+    padding: 15px;
+    border-radius: 8px;
+    display: none;
+}
+
+.error {
+    color: #c0392b;
+    margin-bottom: 5px;
+}
+
+.success {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Input Validation</h1>
+    <p>Validate user inputs using rules & regular expressions</p>
+
+    <label>First Name</label>
+    <input type="text" id="firstName">
+
+    <label>Last Name</label>
+    <input type="text" id="lastName">
+
+    <label>ZIP Code</label>
+    <input type="text" id="zip">
+
+    <label>Employee ID (AA-1234)</label>
+    <input type="text" id="empId">
+
+    <button onclick="validateInput()">Validate Inputs</button>
+
+    <div class="output" id="output"></div>
+
+    <footer>Task 18 • Validating Inputs</footer>
+</div>
+
+<script>
+// First Name Validation
+function validateFirstName(name) {
+    if (name.length === 0)
+        return "The first name must be filled in.";
+    if (name.length < 2)
+        return `"${name}" is not a valid first name. It is too short.`;
+    return "";
+}
+
+// Last Name Validation
+function validateLastName(name) {
+    if (name.length === 0)
+        return "The last name must be filled in.";
+    if (name.length < 2)
+        return `"${name}" is not a valid last name. It is too short.`;
+    return "";
+}
+
+// ZIP Code Validation
+function validateZip(zip) {
+    const zipRegex = /^[0-9]+$/;
+    if (!zipRegex.test(zip))
+        return "The ZIP code must be numeric.";
+    return "";
+}
+
+// Employee ID Validation
+function validateEmployeeID(id) {
+    const idRegex = /^[A-Z]{2}-\d{4}$/;
+    if (!idRegex.test(id))
+        return `${id} is not a valid ID.`;
+    return "";
+}
+
+// Main Validation Function
+function validateInput() {
+    const first = document.getElementById("firstName").value.trim();
+    const last = document.getElementById("lastName").value.trim();
+    const zip = document.getElementById("zip").value.trim();
+    const emp = document.getElementById("empId").value.trim();
+
+    const outputDiv = document.getElementById("output");
+    outputDiv.innerHTML = "";
+    outputDiv.style.display = "block";
+
+    let errors = [];
+
+    errors.push(validateFirstName(first));
+    errors.push(validateLastName(last));
+    errors.push(validateZip(zip));
+    errors.push(validateEmployeeID(emp));
+
+    errors = errors.filter(msg => msg !== "");
+
+    if (errors.length > 0) {
+        errors.forEach(err => {
+            outputDiv.innerHTML += `<div class="error">${err}</div>`;
+        });
+    } else {
+        outputDiv.innerHTML = `<div class="success">✔ All inputs are valid.</div>`;
+    }
+}
+</script>
+
+</body>
+</html>
